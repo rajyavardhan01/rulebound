@@ -12,7 +12,7 @@ body:
     attributes:
       label: rulebound version
       description: Output of `rulebound --version`
-      placeholder: "rulebound 0.1.0"
+      placeholder: "rulebound 0.1.1"
     validations:
       required: true
   - type: input

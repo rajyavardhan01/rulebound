@@ -3,16 +3,16 @@
 [![CI](https://github.com/rajyavardhan01/rulebound/actions/workflows/ci.yml/badge.svg)](https://github.com/rajyavardhan01/rulebound/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/rulebound.svg)](https://pypi.org/project/rulebound/)
 [![MCP interop](https://github.com/rajyavardhan01/rulebound/actions/workflows/interop.yml/badge.svg)](https://github.com/rajyavardhan01/rulebound/actions/workflows/interop.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/rajyavardhan01/rulebound/blob/main/LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 
-<p align="center"><img src="docs/demo.svg" alt="rulebound allowing an in-scope request, denying an out-of-scope one, escalating an exploit tool and verifying the audit chain" width="860"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/rajyavardhan01/rulebound/main/docs/demo.svg" alt="rulebound allowing an in-scope request, denying an out-of-scope one, escalating an exploit tool and verifying the audit chain" width="860"></p>
 
 **Scope, autonomy levels, approvals, kill switch and a tamper-evident audit trail —
 enforced at the tool-call boundary (MCP proxy, CLI wrapper, Python API). Zero dependencies.**
 
-Status: alpha (v0.1.0).
+Status: alpha (v0.1.1).
 
 ## Why
 
@@ -119,7 +119,7 @@ $ rulebound report        # Markdown evidence report (or --format json)
 ### Wrap an MCP server
 
 Point your MCP client at rulebound instead of the server, and put the real server command
-after `--` (see [`examples/mcp-client-config.json`](examples/mcp-client-config.json)):
+after `--` (see [`examples/mcp-client-config.json`](https://github.com/rajyavardhan01/rulebound/blob/main/examples/mcp-client-config.json)):
 
 ```json
 {
@@ -169,7 +169,7 @@ except ActionBlocked as exc:
     print(exc.decision.reasons)   # ['target https://unrelated.example.net/ is not in scope']
 ```
 
-See [`examples/python_agent.py`](examples/python_agent.py).
+See [`examples/python_agent.py`](https://github.com/rajyavardhan01/rulebound/blob/main/examples/python_agent.py).
 
 ### Approvals in file mode
 
@@ -196,13 +196,13 @@ rulebound reject  3f9c2a1b7e44 --policy policy.toml --by jane
 | `report [PATH] [--format md\|json] [-o FILE]` | engagement evidence report |
 
 All commands take `--policy/-p` (default `rulebound.toml`). The full policy schema and the
-decision order are documented in [`docs/policy.md`](docs/policy.md).
+decision order are documented in [`docs/policy.md`](https://github.com/rajyavardhan01/rulebound/blob/main/docs/policy.md).
 
 ## Interoperability
 
 The MCP proxy is tested end to end against a real, independently developed MCP server,
 [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) 0.20.2 (29
-tools), in the [MCP interop workflow](.github/workflows/interop.yml). The test checks that:
+tools), in the [MCP interop workflow](https://github.com/rajyavardhan01/rulebound/blob/main/.github/workflows/interop.yml). The test checks that:
 
 - the handshake and tool list pass through unchanged;
 - an in-scope `new_page` call reaches the server;
@@ -252,7 +252,7 @@ rulebound implements the safety-constrained autonomy, measurement and governance
 > AI-Augmented Penetration Testing," *Computer Fraud and Security*, 2025(2), 1944–1951.
 > doi:[10.52710/cfs.831](https://doi.org/10.52710/cfs.831)
 
-[`docs/methodology.md`](docs/methodology.md) maps each feature to the corresponding section
+[`docs/methodology.md`](https://github.com/rajyavardhan01/rulebound/blob/main/docs/methodology.md) maps each feature to the corresponding section
 and lists the limits of the approach. rulebound contains no offensive capability; it only
 governs and audits actions taken by other tools.
 
@@ -269,14 +269,14 @@ not a sandbox — run agents with least privilege; hostnames are not resolved.
 
 ## Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please
-report security issues privately as described in [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome — see [CONTRIBUTING.md](https://github.com/rajyavardhan01/rulebound/blob/main/CONTRIBUTING.md). Please
+report security issues privately as described in [SECURITY.md](https://github.com/rajyavardhan01/rulebound/blob/main/SECURITY.md).
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0 — see [LICENSE](https://github.com/rajyavardhan01/rulebound/blob/main/LICENSE) and [NOTICE](https://github.com/rajyavardhan01/rulebound/blob/main/NOTICE).
 
 ## Citation
 
-If you use rulebound, please cite it (see [CITATION.cff](CITATION.cff)) and the paper
+If you use rulebound, please cite it (see [CITATION.cff](https://github.com/rajyavardhan01/rulebound/blob/main/CITATION.cff)) and the paper
 above.
