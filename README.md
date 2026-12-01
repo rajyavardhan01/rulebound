@@ -134,6 +134,11 @@ Each `tools/call` is classified by tool name, its arguments are scanned for targ
 call is allowed, denied or escalated. The proxy also records `initialize`, the tool list
 (flagging tools that match no action class) and session start/stop.
 
+The server runs in its own process group. When the client disconnects, or the proxy receives
+SIGINT or SIGTERM, the whole group is stopped (SIGTERM, then SIGKILL), so wrappers such as
+`npx` can't leave the real server running. Set `RULEBOUND_MCP_SHUTDOWN_GRACE` (default `5`
+seconds) to control how long each step waits.
+
 ### Guard a command
 
 ```bash

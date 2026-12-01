@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - End-to-end interop test against a real MCP server (`tests/interop/`, `MCP interop` workflow).
+- `mcp-proxy` stops the server's whole process group on client disconnect or SIGINT/SIGTERM
+  (grace period: `RULEBOUND_MCP_SHUTDOWN_GRACE`).
 - `rulebound init` writes an engagement window that starts today and lasts 30 days.
 - Policy files (TOML, JSON, optional YAML) describing an engagement: authorization record,
   time window, environment, scope (CIDRs, IPv6, hosts, `*.` wildcards, URL prefixes,

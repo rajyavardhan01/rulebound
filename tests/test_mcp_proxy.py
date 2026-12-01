@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import json
 import queue
+import signal
 import subprocess
 import sys
 import threading
+import time
 import unittest
 
 from support import FIXTURES, ROOT, TempDirTest, subprocess_env
@@ -115,3 +117,56 @@ class MCPProxyEndToEndTests(TempDirTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MCPProxyShutdownTests(TempDirTest):
+    """The proxy must exit promptly even when the server (and its children) will not."""
+
+    def _start(self) -> subprocess.Popen:
+        self.policy_path = self.policy_file(
+            action=[{"name": "recon", "match": ["http_get"], "risk": "low"}],
+            approval={"mode": "deny", "pre_approved": ["recon"]})
+        env = subprocess_env()
+        env["RULEBOUND_MCP_SHUTDOWN_GRACE"] = "0.5"
+        return subprocess.Popen(
+            [sys.executable, "-m", "rulebound", "mcp-proxy", "--policy", str(self.policy_path),
+             "--", sys.executable, str(FIXTURES / "stubborn_mcp_server.py")],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env,
+            cwd=ROOT,
+        )
+
+    def _handshake(self, proc: subprocess.Popen) -> None:
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                                     "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                                                "clientInfo": {"name": "t", "version": "0"}}}).encode() + b"\n")
+        proc.stdin.flush()
+        self.assertIn(b"stubborn", proc.stdout.readline())
+
+    def test_client_eof_stops_stubborn_server_group(self) -> None:
+        proc = self._start()
+        try:
+            self._handshake(proc)
+            start = time.monotonic()
+            proc.stdin.close()
+            proc.wait(timeout=15)
+            self.assertLess(time.monotonic() - start, 10)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            proc.stdout.close()
+            proc.stderr.close()
+
+    def test_sigterm_stops_proxy_promptly(self) -> None:
+        proc = self._start()
+        try:
+            self._handshake(proc)
+            start = time.monotonic()
+            proc.send_signal(signal.SIGTERM)
+            proc.wait(timeout=15)
+            self.assertLess(time.monotonic() - start, 10)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            proc.stdin.close()
+            proc.stdout.close()
+            proc.stderr.close()

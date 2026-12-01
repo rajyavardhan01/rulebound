@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import json
+import os
 import signal
 import sys
 from typing import Any
@@ -24,6 +25,9 @@ from .engine import Guard
 from .health import HealthMonitor
 
 STREAM_LIMIT = 64 * 1024 * 1024  # MCP messages (e.g. base64 content) can be large
+# Seconds to wait for the server to exit on its own (after stdin EOF) and again after SIGTERM.
+SHUTDOWN_GRACE_ENV = "RULEBOUND_MCP_SHUTDOWN_GRACE"
+_KILL = getattr(signal, "SIGKILL", signal.SIGTERM)
 
 
 def blocked_response(msg_id: Any, reasons: list[str]) -> dict[str, Any]:
@@ -140,21 +144,46 @@ class MCPProxy:
                 pass
             await self._to_client(line)
 
+    def _signal_child(self, sig: int) -> None:
+        """Signal the server's whole process group (wrappers like npx spawn grandchildren)."""
+        child = self.child
+        if child is None or child.returncode is not None:
+            return
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            if os.name == "posix":
+                os.killpg(child.pid, sig)
+            else:  # pragma: no cover - Windows
+                child.send_signal(sig)
+
+    async def _stop_server(self, server_task: asyncio.Task[None], grace: float) -> None:
+        """SIGTERM, then SIGKILL, the server group until its stdout closes."""
+        for sig in (signal.SIGTERM, _KILL):
+            self._signal_child(sig)
+            try:
+                await asyncio.wait_for(asyncio.shield(server_task), timeout=grace)
+                return
+            except TimeoutError:
+                continue
+        server_task.cancel()  # something outside the group still holds the pipe open
+        with contextlib.suppress(asyncio.CancelledError):
+            await server_task
+
     async def run(self) -> int:
+        try:
+            grace = max(0.1, float(os.environ.get(SHUTDOWN_GRACE_ENV, "5")))
+        except ValueError:
+            grace = 5.0
         self.child = await asyncio.create_subprocess_exec(
             *self.server_argv, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-            stderr=None, limit=STREAM_LIMIT)
+            stderr=None, limit=STREAM_LIMIT, start_new_session=(os.name == "posix"))
         loop = asyncio.get_running_loop()
         reader = asyncio.StreamReader(limit=STREAM_LIMIT)
         await loop.connect_read_pipe(lambda: asyncio.StreamReaderProtocol(reader), sys.stdin)
 
-        def _terminate() -> None:
-            if self.child and self.child.returncode is None:
-                self.child.terminate()
-
+        stop_requested = asyncio.Event()
         for sig in (signal.SIGINT, signal.SIGTERM):
             with contextlib.suppress(NotImplementedError, RuntimeError):
-                loop.add_signal_handler(sig, _terminate)
+                loop.add_signal_handler(sig, stop_requested.set)
 
         monitor = None
         if self.guard.policy.stop.health_checks:
@@ -164,26 +193,31 @@ class MCPProxy:
         self.guard.audit("mcp_proxy_start", server_command=self.server_argv)
         client_task = asyncio.create_task(self._client_pump(reader))
         server_task = asyncio.create_task(self._server_pump())
+        stop_task = asyncio.create_task(stop_requested.wait())
         try:
-            done, _ = await asyncio.wait({client_task, server_task},
+            done, _ = await asyncio.wait({client_task, server_task, stop_task},
                                          return_when=asyncio.FIRST_COMPLETED)
-            if client_task in done and server_task not in done:
-                # Client hung up: we closed the server's stdin; give it a moment to exit.
-                try:
-                    await asyncio.wait_for(asyncio.shield(server_task), timeout=5)
-                except TimeoutError:
-                    _terminate()
-                    await server_task
+            if server_task not in done:
+                if stop_task in done:
+                    self.guard.audit("mcp_proxy_signal")
+                    await self._stop_server(server_task, grace)
+                else:
+                    # Client hung up and we closed the server's stdin: let it exit by itself.
+                    try:
+                        await asyncio.wait_for(asyncio.shield(server_task), timeout=grace)
+                    except TimeoutError:
+                        await self._stop_server(server_task, grace)
         finally:
-            client_task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await client_task
+            for task in (client_task, stop_task):
+                task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
             if monitor is not None:
                 monitor.stop()
         try:
-            code = await asyncio.wait_for(self.child.wait(), timeout=5)
+            code = await asyncio.wait_for(self.child.wait(), timeout=grace)
         except TimeoutError:
-            self.child.kill()
+            self._signal_child(_KILL)
             code = await self.child.wait()
         self.guard.audit("mcp_proxy_stop", exit_code=code)
         return code
