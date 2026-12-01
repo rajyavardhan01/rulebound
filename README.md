@@ -1,6 +1,7 @@
 # rulebound — rules of engagement for AI security agents
 
 [![CI](https://github.com/rajyavardhan01/rulebound/actions/workflows/ci.yml/badge.svg)](https://github.com/rajyavardhan01/rulebound/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/rulebound.svg)](https://pypi.org/project/rulebound/)
 [![MCP interop](https://github.com/rajyavardhan01/rulebound/actions/workflows/interop.yml/badge.svg)](https://github.com/rajyavardhan01/rulebound/actions/workflows/interop.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
@@ -35,7 +36,7 @@ agent ──► tool call ──► rulebound ──► allow ──► tool / M
 ## Quickstart
 
 ```bash
-pip install git+https://github.com/rajyavardhan01/rulebound
+pip install rulebound
 # or, from a clone (no dependencies needed):
 PYTHONPATH=src python3 -m rulebound --help
 ```
