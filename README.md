@@ -13,7 +13,7 @@
 **Scope, autonomy levels, approvals, kill switch and a tamper-evident audit trail —
 enforced at the tool-call boundary (MCP proxy, CLI wrapper, Python API). Zero dependencies.**
 
-Status: alpha (v0.1.1).
+Status: alpha (v0.1.2).
 
 ## Why
 

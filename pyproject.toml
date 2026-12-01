@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rulebound"
-version = "0.1.1"
+version = "0.1.2"
 description = "Rules of engagement for AI security agents: scope, autonomy levels, approvals, kill switch and a tamper-evident audit trail, enforced at the tool-call boundary."
 readme = "README.md"
 license = "Apache-2.0"

@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-01
+
 ### Changed
 
 - Audit log and kill-switch files are created with mode 0600 (owner only).
