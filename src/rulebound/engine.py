@@ -190,7 +190,7 @@ class Guard:
             payload = json.dumps({"reason": reason, "source": source,
                                   "ts": datetime.now(UTC).isoformat()})
             try:
-                fd = os.open(ks, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+                fd = os.open(ks, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             except FileExistsError:
                 return False
             with os.fdopen(fd, "w", encoding="utf-8") as fh:

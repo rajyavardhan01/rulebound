@@ -150,7 +150,7 @@ class AuditLog:
             entry["alg"] = self.alg
             entry["hash"] = compute_hash(entry, prev, self.hmac_key)
             line = canonical_json(entry) + "\n"
-            fd = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o640)
+            fd = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
             try:
                 os.write(fd, line.encode("utf-8"))
                 os.fsync(fd)
