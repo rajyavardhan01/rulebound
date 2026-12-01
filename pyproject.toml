@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rulebound"
+version = "0.1.0"
+description = "Rules of engagement for AI security agents: scope, autonomy levels, approvals, kill switch and a tamper-evident audit trail, enforced at the tool-call boundary."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Rajyavardhan Handa" }]
+keywords = [
+  "security", "ai-agents", "mcp", "penetration-testing", "red-team", "rules-of-engagement",
+  "guardrails", "audit-log", "llm-security", "ai-safety",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://github.com/rajyavardhan01/rulebound"
+Repository = "https://github.com/rajyavardhan01/rulebound"
+Issues = "https://github.com/rajyavardhan01/rulebound/issues"
+Changelog = "https://github.com/rajyavardhan01/rulebound/blob/main/CHANGELOG.md"
+
+[project.scripts]
+rulebound = "rulebound.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rulebound"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "docs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md",
+           "CITATION.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]

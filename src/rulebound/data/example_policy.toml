@@ -1,0 +1,81 @@
+# rulebound policy — rules of engagement for an AI-assisted security assessment.
+# Validate with:  rulebound validate policy.toml
+# Relative paths below are resolved from the directory containing this file.
+
+[engagement]
+id = "ENG-2026-014"
+name = "Staging web application assessment"
+owner = "appsec-team"
+authorized_by = "Jane Doe (system owner)"
+authorization_ref = "CHG-48213"              # ticket / signed authorization letter id
+start = 2026-11-30T00:00:00Z                 # actions outside the window are denied
+end   = 2027-12-31T23:59:59Z
+environment = "staging"                      # isolated | staging | production
+
+[scope]
+include = [
+  "10.20.0.0/16",                            # lab network
+  "*.staging.example.com",                   # any subdomain (not the apex)
+  "https://app.example.com/api/",            # only this URL prefix of the production host
+]
+exclude = [
+  "10.20.5.10",                              # shared database host — never touch
+  "payments.staging.example.com",
+]
+require_target = true                        # no detectable target -> ask a human
+# ignore_targets = ["self.*"]               # tokens that look like hosts but are not
+
+[autonomy]
+level = "semi"                               # supervised | semi | autonomous (isolated only)
+
+[[action]]
+name = "recon"
+match = ["nmap", "dig", "whois", "http_get", "fetch_*", "curl"]
+risk = "low"
+
+[[action]]
+name = "scan"
+match = ["nuclei", "zap*", "web_scan", "port_scan"]
+risk = "medium"
+max_per_minute = 10
+
+[[action]]
+name = "exploit"
+match = ["sqlmap", "exploit_*", "metasploit*", "msfconsole"]
+risk = "high"
+
+[[action]]
+name = "destructive"
+match = ["drop_*", "delete_*", "rm", "shutdown", "format_*"]
+risk = "critical"
+deny = true                                  # never allowed, not even with approval
+
+[approval]
+mode = "file"                                # tty | file | deny
+pre_approved = ["recon", "scan"]             # run without asking (semi autonomy)
+timeout_seconds = 300                        # unanswered escalations are rejected
+approvers = ["jane", "omar"]
+
+[limits]
+max_actions_per_minute = 60
+max_consecutive_denials = 20                 # a misbehaving agent trips the kill switch
+
+[stop]
+kill_switch_file = ".rulebound/STOP"         # `rulebound stop` creates it; every action is denied
+# [[stop.health_check]]
+# url = "https://app.staging.example.com/healthz"
+# interval_seconds = 15
+# timeout_seconds = 5
+# max_latency_ms = 2000
+# max_failures = 3
+
+[hooks]
+# argv lists, executed without a shell from this directory
+# pre_engagement = [["./scripts/snapshot.sh", "create"]]
+# on_stop = [["./scripts/snapshot.sh", "restore"]]
+# post_engagement = [["./scripts/snapshot.sh", "restore"]]
+
+[audit]
+path = ".rulebound/audit.jsonl"
+redact_keys = ["password", "token", "secret", "api_key", "authorization", "cookie"]
+# hmac_key_env = "RULEBOUND_AUDIT_KEY"      # keyed chain: entries cannot be re-hashed without it

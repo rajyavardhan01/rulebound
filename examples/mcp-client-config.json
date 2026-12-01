@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "security-tools": {
+      "command": "rulebound",
+      "args": [
+        "mcp-proxy",
+        "--policy", "/absolute/path/to/policy.toml",
+        "--",
+        "python3", "-m", "my_security_tools_server"
+      ]
+    }
+  }
+}

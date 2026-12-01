@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-11-30
+
+### Added
+
+- End-to-end interop test against a real MCP server (`tests/interop/`, `MCP interop` workflow).
+- `rulebound init` writes an engagement window that starts today and lasts 30 days.
+- Policy files (TOML, JSON, optional YAML) describing an engagement: authorization record,
+  time window, environment, scope (CIDRs, IPv6, hosts, `*.` wildcards, URL prefixes,
+  exclusions), graduated autonomy (`supervised`, `semi`, `autonomous`), action classes with
+  risk levels, approvals, rate limits, kill switch, health checks, hooks and audit settings.
+- `rulebound validate` with path-qualified errors and warnings; `rulebound init` template.
+- Decision engine with a fixed evaluation order (stop → window → prohibited class → scope →
+  escalation conditions → rate limits → autonomy) and heuristic target extraction from tool
+  arguments and command lines.
+- Enforcement points: Python API (`Guard.check/authorize/run/wrap`), `rulebound exec`
+  command wrapper, `rulebound mcp-proxy` stdio proxy for MCP servers, `rulebound check` dry run.
+- Approvals on the controlling terminal or through files (`rulebound pending/approve/reject`).
+- Kill switch (`stop` / `resume`), denial breaker, health monitor (`health`, `watch`) and
+  lifecycle hooks (`start` / `end`, `on_stop`).
+- Hash-chained JSONL audit trail with optional HMAC key, redaction, `audit verify` / `audit head`.
+- `rulebound report`: Markdown/JSON engagement evidence report with operational metrics.

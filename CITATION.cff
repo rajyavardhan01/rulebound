@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use rulebound in your work, please cite the software and the paper that describes its methodology."
+title: "rulebound: rules of engagement for AI security agents"
+type: software
+version: 0.1.0
+date-released: 2026-11-30
+license: Apache-2.0
+repository-code: "https://github.com/rajyavardhan01/rulebound"
+keywords:
+  - AI security
+  - autonomous penetration testing
+  - rules of engagement
+  - MCP
+  - audit logging
+authors:
+  - family-names: Handa
+    given-names: Rajyavardhan
+    orcid: "https://orcid.org/0000-0002-5247-7880"
+references:
+  - type: article
+    title: "Automating Cyber Offense Simulations with Machine Learning: Advancements in AI-Augmented Penetration Testing"
+    authors:
+      - family-names: Handa
+        given-names: Rajyavardhan
+        orcid: "https://orcid.org/0000-0002-5247-7880"
+    journal: "Computer Fraud and Security"
+    year: 2025
+    volume: "2025"
+    issue: "2"
+    start: 1944
+    end: 1951
+    doi: "10.52710/cfs.831"

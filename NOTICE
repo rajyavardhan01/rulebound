@@ -1,0 +1,8 @@
+rulebound
+Copyright 2026 Rajyavardhan Handa
+
+This product includes software developed by Rajyavardhan Handa
+(https://github.com/rajyavardhan01).
+
+src/rulebound/data/tlds.txt is derived from the list of top-level domains
+published by IANA (https://data.iana.org/TLD/tlds-alpha-by-domain.txt).

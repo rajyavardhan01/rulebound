@@ -1,0 +1,59 @@
+# Fully autonomous operation — honored only because environment = "isolated".
+# Typical use: an agent working against a disposable lab / cyber range.
+
+[engagement]
+id = "LAB-2026-003"
+name = "Isolated cyber-range exercise"
+owner = "red-team"
+authorized_by = "Range administrator"
+authorization_ref = "RANGE-BOOKING-77"
+start = 2026-11-30T00:00:00Z
+end   = 2027-12-31T23:59:59Z
+environment = "isolated"
+
+[scope]
+include = ["192.168.56.0/24", "*.range.invalid"]
+exclude = ["192.168.56.1"]                  # range gateway
+
+[autonomy]
+level = "autonomous"
+
+[[action]]
+name = "any-recon"
+match = ["nmap", "http_get", "dns_*"]
+risk = "low"
+
+[[action]]
+name = "exploitation"
+match = ["exploit_*", "sqlmap"]
+risk = "high"
+max_per_minute = 5
+
+[[action]]
+name = "wipe"
+match = ["rm", "wipe_*"]
+risk = "critical"
+deny = true
+
+[approval]
+mode = "deny"                                # unattended: unknown actions are rejected
+
+[limits]
+max_actions_per_minute = 120
+max_consecutive_denials = 10
+
+[stop]
+kill_switch_file = ".rulebound/STOP"
+
+[[stop.health_check]]
+url = "http://192.168.56.10/health"
+interval_seconds = 10
+timeout_seconds = 3
+max_latency_ms = 1500
+max_failures = 2
+
+[hooks]
+on_stop = [["echo", "restore range snapshot here"]]
+
+[audit]
+path = ".rulebound/audit.jsonl"

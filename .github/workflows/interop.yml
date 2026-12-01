@@ -1,0 +1,32 @@
+name: MCP interop
+
+# Runs rulebound's MCP proxy in front of a real, independently developed MCP server
+# (a browser-automation server whose tools take URLs) and checks scope enforcement,
+# escalation and audit integrity end to end.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  chrome-devtools-mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Proxy a real MCP server through rulebound
+        run: >
+          python tests/interop/mcp_server_interop.py --
+          npx -y chrome-devtools-mcp@0.20.2 --headless --isolated --no-usage-statistics
