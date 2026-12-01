@@ -1,0 +1,37 @@
+{
+  "title": "rulebound: rules of engagement for AI security agents",
+  "description": "A dependency-free guardrail that enforces scope, time windows, graduated autonomy levels, human approvals, a kill switch and a tamper-evident audit trail at the tool-call boundary of AI security agents (MCP proxy, CLI wrapper and Python API). It is a public reference implementation of the safety-constrained autonomy and governance framework described in the author's article on automating cyber offense simulations with machine learning.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Handa, Rajyavardhan",
+      "orcid": "0000-0002-5247-7880"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "AI agents",
+    "Model Context Protocol",
+    "penetration testing",
+    "AI security",
+    "guardrails",
+    "audit logging"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.52710/cfs.831",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://pypi.org/project/rulebound/",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "R. Handa, \"Automating Cyber Offense Simulations with Machine Learning: Advancements in AI-Augmented Penetration Testing,\" Computer Fraud and Security, 2025(2), 1944-1951, 2025. doi:10.52710/cfs.831"
+  ]
+}
