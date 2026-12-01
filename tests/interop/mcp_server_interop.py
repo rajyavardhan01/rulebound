@@ -135,7 +135,8 @@ def main(argv: list[str]) -> int:
 
         err, text = call(10, "new_page", {"url": "https://example.com/"})
         hosts = {urlparse(tok).hostname for tok in text.split() if tok.startswith("http")}
-        expect(not err and "example.com" in hosts, "in-scope new_page reaches the server")
+        reached = any(host == "example.com" for host in hosts)
+        expect(not err and reached, "in-scope new_page reaches the server")
         err, text = call(11, "new_page", {"url": "https://example.org/"})
         expect(err and text.startswith("Blocked by rulebound"), "out-of-scope new_page is blocked")
         err, text = call(12, "evaluate_script", {"function": "() => document.title"})
