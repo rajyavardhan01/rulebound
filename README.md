@@ -6,6 +6,8 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 
+<p align="center"><img src="docs/demo.svg" alt="rulebound allowing an in-scope request, denying an out-of-scope one, escalating an exploit tool and verifying the audit chain" width="860"></p>
+
 **Scope, autonomy levels, approvals, kill switch and a tamper-evident audit trail —
 enforced at the tool-call boundary (MCP proxy, CLI wrapper, Python API). Zero dependencies.**
 
