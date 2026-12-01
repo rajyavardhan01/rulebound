@@ -209,7 +209,13 @@ tools), in the [MCP interop workflow](.github/workflows/interop.yml). The test c
 - a tool outside the pre-approved classes is escalated and rejected;
 - the audit chain verifies afterwards.
 
-To run it yourself (needs Node.js and Chrome):
+It has also been checked by hand with a production AI-agent CLI as the MCP client, wrapping
+the same server through `rulebound mcp-proxy`. The agent's in-scope `new_page` call
+succeeded, its out-of-scope call came back as `Blocked by rulebound: target
+https://example.org/ is not in scope`, and the audit log recorded the client's `initialize`
+handshake and both decisions with the chain intact.
+
+To run the automated check yourself (needs Node.js and Chrome):
 
 ```bash
 python tests/interop/mcp_server_interop.py -- \
