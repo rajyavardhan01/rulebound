@@ -3,6 +3,7 @@ message: "If you use rulebound in your work, please cite the software and the pa
 title: "rulebound: rules of engagement for AI security agents"
 type: software
 version: 0.1.4
+doi: 10.5281/zenodo.24743493
 date-released: 2026-12-02
 license: Apache-2.0
 repository-code: "https://github.com/rajyavardhan01/rulebound"

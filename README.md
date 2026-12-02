@@ -8,6 +8,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/rajyavardhan01/rulebound/blob/main/LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24743493.svg)](https://doi.org/10.5281/zenodo.24743493)
 
 <p align="center"><img src="https://raw.githubusercontent.com/rajyavardhan01/rulebound/main/docs/demo.svg" alt="rulebound allowing an in-scope request, denying an out-of-scope one, escalating an exploit tool and verifying the audit chain" width="860"></p>
 
@@ -279,6 +280,9 @@ report security issues privately as described in [SECURITY.md](https://github.co
 Apache-2.0 — see [LICENSE](https://github.com/rajyavardhan01/rulebound/blob/main/LICENSE) and [NOTICE](https://github.com/rajyavardhan01/rulebound/blob/main/NOTICE).
 
 ## Citation
+
+
+Software DOI (all versions): [10.5281/zenodo.24743493](https://doi.org/10.5281/zenodo.24743493), archived on Zenodo and linked to the article(s) below. GitHub's **Cite this repository** button uses [CITATION.cff](https://github.com/rajyavardhan01/rulebound/blob/main/CITATION.cff).
 
 If you use rulebound, please cite it (see [CITATION.cff](https://github.com/rajyavardhan01/rulebound/blob/main/CITATION.cff)) and the paper
 above.
