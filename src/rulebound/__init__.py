@@ -7,7 +7,7 @@ Python API). Standard library only.
 
 from __future__ import annotations
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 
 from .engine import ALLOW, DENY, ESCALATE, ActionBlocked, Decision, Guard  # noqa: E402
 from .policy import Policy, PolicyError, load_policy  # noqa: E402
