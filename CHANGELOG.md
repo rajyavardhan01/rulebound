@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+### Added
+
+- Zenodo metadata (`.zenodo.json`): each release is archived with a DOI linked to the source article(s).
+
 ## [0.1.2] - 2026-12-01
 
 ### Changed
